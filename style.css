@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Playball&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+.stApp { background: linear-gradient(to bottom, #000C1C, #003682); }
+
+@keyframes fadeInPulse { 
+    0% { opacity: 0; text-shadow: none; } 
+    50% { opacity: 1; text-shadow: 0 0 25px #ffffff,0 0 50px #c49a6c,0 0 75px #6a8d9d;} 
+    100% {opacity:1;text-shadow:0 0 10px #ffffff,0 0 20px #c49a6c,0 0 30px #6a8d9d;} 
+}
+@keyframes fallFromTop {
+    0% {
+        transform: translateY(-100vh); /* start completely above the viewport */
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.8;
+    }
+    100% {
+        transform: translateY(0); /* final position */
+        opacity: 1;
+    }
+}
+            
+.title { 
+    font-size: 12vw; 
+    font-family: 'Playball', cursive; 
+    color: white; 
+    margin-top:10vh; 
+    margin-bottom:5vh; 
+    animation:fallFromTop 1.5s ease-out forwards, fadeInPulse 3s ease-in-out forwards; 
+    text-align: center;
+}
+
+.subtitle {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.8vw;
+    color: #F2F8F9;
+    text-align: center;
+    margin-bottom: 5vh;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}            
+
+.stButton > button { 
+    background-color:#F2F8F9; 
+    color:black; 
+    border-radius:12px; 
+    padding:12px 36px; 
+    font-size:22px; 
+    border:none; 
+    margin-top:-20px; 
+}
+
+.stButton > button:hover { 
+    background-color:#3EA2FF; 
+    color:white; 
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 10px; 
+    padding-right: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+}
+
+/* Apply uniform font to all text within the app */
+body, .stText, .stMarkdown, .stTextArea textarea, .stTextInput > div > div > input, .stFileUploader > div > div, .stInfo > div > p, .stSuccess > div > p {
+    font-family: 'Roboto', sans-serif !important;
+}
+
+.stApp h1, .stApp h3, .stApp label p { color: white; }
