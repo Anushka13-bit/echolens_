@@ -1,17 +1,19 @@
-import pytest
+import numpy as np
 
-from pipeline.speakers import align, load_diarizer
-
-
-def test_align_picks_largest_overlap():
-    out = align([{"start": 0, "end": 4, "text": "hi"}], [(0, 1, "A"), (1, 4, "B")])
-    assert out[0]["speaker"] == "B"
+from pipeline.speakers import People, load
 
 
-def test_align_no_turns():
-    assert align([{"start": 0, "end": 1, "text": "hi"}], [])[0]["speaker"] == "Unknown"
+def test_voices_are_told_apart(say):
+    people = People(load())
+    names = [people.name(say(text, voice)) for text, voice in (
+        ("The budget is nine lakh and the launch is on Friday.", "Samantha"),
+        ("I think we should move the launch to Monday instead.", "Daniel"),
+        ("Fine, I will tell the design team this afternoon.", "Samantha"))]
+    assert names == ["Person 1", "Person 2", "Person 1"]
 
 
-def test_missing_token():
-    with pytest.raises(ValueError, match="HUGGINGFACE_TOKEN"):
-        load_diarizer(None)
+def test_short_audio_never_adds_a_person():
+    prints = iter([[1.0, 0.0], [0.0, 1.0]])
+    people = People(lambda clip: np.array(next(prints)))
+    assert people.name(np.zeros(32_000, "float32")) == "Person 1"
+    assert people.name(np.zeros(8_000, "float32")) == "Person 1"

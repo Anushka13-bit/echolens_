@@ -6,6 +6,8 @@ cd "$(dirname "$0")"
 [ -d .venv ] || python3.11 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
 
+(cd web && npm ci && npm run build)
+
 VSR=vendor/vsr
 [ -d "$VSR" ] || git clone -q https://github.com/mpc001/Visual_Speech_Recognition_for_Multiple_Languages "$VSR"
 git -C "$VSR" checkout -q 5e1405db0ae816509fb312f9a578724c2e0de0c7

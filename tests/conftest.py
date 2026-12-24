@@ -21,8 +21,12 @@ def make(tmp_path):
 
 
 @pytest.fixture
-def speech(tmp_path):
-    """A spoken 'hello world' clip (macOS `say`)."""
-    path = str(tmp_path / "speech.aiff")
-    subprocess.run(["say", "-o", path, "hello world, this is a test"], check=True)
-    return path
+def say(tmp_path):
+    """say(text, voice) -> 16 kHz mono samples (macOS `say`)."""
+    from faster_whisper import decode_audio
+
+    def _say(text, voice="Samantha"):
+        path = str(tmp_path / "speech.aiff")
+        subprocess.run(["say", "-v", voice, "-o", path, text], check=True)
+        return decode_audio(path)
+    return _say

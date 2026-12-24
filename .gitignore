@@ -5,3 +5,5 @@ models/
 samples/
 __pycache__/
 .superpowers/
+node_modules/
+dist/

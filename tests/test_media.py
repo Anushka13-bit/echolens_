@@ -1,9 +1,7 @@
-import wave
-
 import pytest
 from conftest import TONE, VIDEO
 
-from pipeline.media import probe, to_wav
+from pipeline.media import probe
 
 
 def kinds(path):
@@ -27,12 +25,6 @@ def test_cover_art_is_not_video(make):
     art = make("art.png", *VIDEO, "-frames:v", "1")
     mp3 = make("art.mp3", *TONE, "-i", art, "-t", "1", "-map", "0", "-map", "1", "-c:v", "copy")
     assert kinds(mp3) == (True, False)
-
-
-def test_upload_named_like_the_output(make, tmp_path):
-    out = to_wav(make("audio.wav", *TONE, "-t", "1"), str(tmp_path))
-    with wave.open(out) as f:
-        assert (f.getframerate(), f.getnchannels()) == (16000, 1)
 
 
 def test_not_a_media_file(tmp_path):

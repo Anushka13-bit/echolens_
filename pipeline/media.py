@@ -1,5 +1,4 @@
 import json
-import os
 import subprocess
 import sys
 
@@ -26,9 +25,3 @@ def ffmpeg(*args: str) -> None:
     if result.returncode:
         print(result.stderr[-2000:], file=sys.stderr)
         raise ValueError("The audio or video in this file could not be decoded.")
-
-
-def to_wav(path: str, out_dir: str) -> str:
-    out = os.path.join(out_dir, "converted-16k.wav")
-    ffmpeg("-i", path, "-vn", "-ac", "1", "-ar", "16000", out)
-    return out

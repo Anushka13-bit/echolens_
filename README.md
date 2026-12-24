@@ -1,22 +1,22 @@
 # Echolens
 
-Upload a recording or a video and get a transcript, speaker labels, emotions, a summary and, for videos, lip-read text. Everything runs on your own machine.
+Turn on your camera and microphone, talk, and see who said what and how they sounded. When you stop, you get a summary. Everything runs on your own machine and nothing is saved.
 
 ## Features
 
 | Feature | How | Limits |
 |---|---|---|
-| Transcription (wav, mp3, m4a, mp4, mov, webm) | Faster Whisper `small`, 99 languages | |
-| Speaker diarization | pyannote `speaker-diarization-3.1` | Needs a Hugging Face token |
-| Emotion per segment | `superb/wav2vec2-base-superb-er` | happy, angry, sad, neutral; trained on English; segments of 1 s or more |
+| Live transcript | Faster Whisper `small`, 99 languages | Each line appears after a short pause |
+| Who is speaking | Voice matching with `pyannote/wespeaker-voxceleb-resnet34-LM`, no token needed | People talking at once count as one; similar voices can be mixed up |
+| Emotion per line | `superb/wav2vec2-base-superb-er` | happy, angry, sad, neutral; trained on English; lines of 1 second or more |
 | Summary | `mistral:latest` (7B Instruct) through Ollama | About 8,000 words at most; a long transcript can take several minutes |
-| Lip reading | Auto-AVSR (pretrained) with MediaPipe face detection | English, one face, up to 30 s; expect mistakes |
+| Lip reading | Auto-AVSR (pretrained) with MediaPipe face detection | Reads 8 seconds when you press the button; English, one face; expect mistakes |
 
-A silent video gives lip-read text and its summary only.
+Echolens works without a camera, except for lip reading.
 
 ## Setup
 
-Needs Python 3.11, FFmpeg and [Ollama](https://ollama.com). Tested only on Apple Silicon macOS.
+Needs Python 3.11, Node 20.19 or later, FFmpeg and [Ollama](https://ollama.com). Tested only on Apple Silicon macOS.
 
 ```bash
 sh setup.sh
@@ -26,17 +26,15 @@ sh setup.sh
 ollama pull mistral
 ```
 
-For speaker labels, accept the terms of [speaker-diarization-3.1](https://huggingface.co/pyannote/speaker-diarization-3.1) and [segmentation-3.0](https://huggingface.co/pyannote/segmentation-3.0), then create `.env`:
-
-```
-HUGGINGFACE_TOKEN=your_token
-```
-
 ## Run
 
 ```bash
-.venv/bin/streamlit run app.py
+.venv/bin/python server.py
 ```
+
+Open http://localhost:8599 in Chrome and press Start. Only this computer can open it.
+
+To work on the interface, keep the server running and start `npm run dev` in `web/`.
 
 ## Test
 
