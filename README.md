@@ -9,7 +9,7 @@ Upload a recording or a video and get a transcript, speaker labels, emotions, a 
 | Transcription (wav, mp3, m4a, mp4, mov, webm) | Faster Whisper `small`, 99 languages | |
 | Speaker diarization | pyannote `speaker-diarization-3.1` | Needs a Hugging Face token |
 | Emotion per segment | `superb/wav2vec2-base-superb-er` | happy, angry, sad, neutral; trained on English; segments of 1 s or more |
-| Summary | `mistral:latest` (7B Instruct) through Ollama | |
+| Summary | `mistral:latest` (7B Instruct) through Ollama | About 8,000 words at most; a long transcript can take several minutes |
 | Lip reading | Auto-AVSR (pretrained) with MediaPipe face detection | English, one face, up to 30 s; expect mistakes |
 
 A silent video gives lip-read text and its summary only.

@@ -1,12 +1,11 @@
 """Visual speech recognition with the Auto-AVSR model (non-commercial licence)."""
 import os
-import subprocess
 import sys
 import tempfile
 from configparser import ConfigParser
 from pathlib import Path
 
-from pipeline.media import probe
+from pipeline.media import ffmpeg, probe
 
 VSR = Path(__file__).resolve().parent.parent / "vendor" / "vsr"
 CONFIG = VSR / "configs" / "LRS3_V_WER19.1.ini"
@@ -37,9 +36,9 @@ def read_lips(video_path: str, model) -> str:
         raise ValueError(too_long)
     with tempfile.TemporaryDirectory() as folder:
         clip = os.path.join(folder, "25fps.mp4")
-        # The model assumes 25 fps.
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", video_path, "-an", "-r", "25",
-                        "-pix_fmt", "yuv420p", clip], check=True)
+        # The model assumes 25 fps. It holds every frame in memory, so cap the height at 480.
+        ffmpeg("-i", video_path, "-an", "-r", "25", "-vf", "scale=-2:'trunc(min(480,ih)/2)*2'",
+               "-pix_fmt", "yuv420p", clip)
         if probe(clip)["duration"] > MAX_SECONDS + 0.1:  # source had no duration header
             raise ValueError(too_long)
         try:

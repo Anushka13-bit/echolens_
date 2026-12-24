@@ -1,6 +1,7 @@
 import json
 import os
 import subprocess
+import sys
 
 
 def probe(path: str) -> dict:
@@ -20,8 +21,14 @@ def probe(path: str) -> dict:
     return {"has_audio": has_audio, "has_video": has_video, "duration": duration}
 
 
+def ffmpeg(*args: str) -> None:
+    result = subprocess.run(["ffmpeg", "-v", "error", "-y", *args], capture_output=True, text=True)
+    if result.returncode:
+        print(result.stderr[-2000:], file=sys.stderr)
+        raise ValueError("The audio or video in this file could not be decoded.")
+
+
 def to_wav(path: str, out_dir: str) -> str:
     out = os.path.join(out_dir, "converted-16k.wav")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vn", "-ac", "1", "-ar", "16000", out],
-                   check=True)
+    ffmpeg("-i", path, "-vn", "-ac", "1", "-ar", "16000", out)
     return out

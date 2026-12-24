@@ -45,3 +45,14 @@ def test_no_speech(make, tmp_path):
     out = analyze(make("a.wav", *TONE, "-t", "2"), str(tmp_path),
                   steps(transcribe=lambda wav: ([], None), summarize=fail("called")))
     assert out["summary"] == "" and out["notes"] == ["No speech found."]
+
+
+def test_damaged_audio_track_keeps_lip_reading(make, tmp_path):
+    path = make("av.mp4", *VIDEO, *TONE, "-t", "2")
+    data = bytearray(open(path, "rb").read())
+    start, end = data.find(b"mdat") + 4, data.find(b"moov") - 4
+    data[start:end] = b"\xff" * (end - start)
+    open(path, "wb").write(data)
+    out = analyze(path, str(tmp_path), steps(transcribe=fail("called")))
+    assert out["lips"] == "lip words"
+    assert out["notes"] == ["Transcript: The audio or video in this file could not be decoded."]
