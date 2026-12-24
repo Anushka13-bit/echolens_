@@ -1,0 +1,7 @@
+.env
+.venv/
+vendor/
+models/
+samples/
+__pycache__/
+.superpowers/
